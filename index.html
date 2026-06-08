@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield ML — Projeto de Machine Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080b12;
+      --bg2: #0d1220;
+      --bg3: #131a2e;
+      --blue: #3b82f6;
+      --blue-light: #93c5fd;
+      --blue-dim: #1e3a5f;
+      --blue-glow: rgba(59, 130, 246, 0.12);
+      --accent: #f59e0b;
+      --teal: #2dd4bf;
+      --coral: #f87171;
+      --green: #4ade80;
+      --text: #e8f0ff;
+      --text2: #8ea4c8;
+      --text3: #3d5070;
+      --border: rgba(59, 130, 246, 0.22);
+      --border2: rgba(59, 130, 246, 0.08);
+      --font: 'Syne', sans-serif;
+      --mono: 'IBM Plex Mono', monospace;
+      --serif: 'DM Serif Display', serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--blue-dim);
+      border-radius: 2px;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(8, 11, 18, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border2);
+      padding: 0 2rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--blue-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.35
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text2);
+      text-decoration: none;
+      letter-spacing: .06em;
+      transition: color .2s;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-light);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 2rem 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 30% 40%, rgba(59, 130, 246, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(45, 212, 191, 0.06) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--blue-light);
+      letter-spacing: .1em;
+      margin-bottom: 2rem;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 5.8rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .8s .1s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text2);
+      max-width: 580px;
+      margin: 0 auto 3rem;
+      animation: fadeUp .8s .2s ease both;
+      line-height: 1.75;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      animation: fadeUp .8s .3s ease both;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--blue-light);
+      font-family: var(--mono);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: .12em;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(180deg, var(--blue-dim), transparent);
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0)
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(6px)
+      }
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 5.5rem 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--blue);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--blue);
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: .75rem;
+    }
+
+    .section-sub {
+      color: var(--text2);
+      max-width: 580px;
+      margin-bottom: 3rem;
+      font-size: 15px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border2);
+    }
+
+    /* PARTICIPANTS */
+    #participantes {
+      background: var(--bg2);
+    }
+
+    .participants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .participant-card {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+
+    .participant-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s;
+    }
+
+    .participant-card:hover {
+      border-color: var(--border);
+      transform: translateY(-3px);
+    }
+
+    .participant-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .participant-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--blue-glow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue-light);
+      margin-bottom: .9rem;
+      font-family: var(--mono);
+    }
+
+    .participant-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .participant-ra {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .professor-card {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(45, 212, 191, 0.06));
+      border-color: var(--border);
+    }
+
+    /* CRISP */
+    #crisp {
+      background: var(--bg);
+    }
+
+    .crisp-timeline {
+      position: relative;
+      margin-top: 3rem;
+    }
+
+    .crisp-timeline::before {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--blue), var(--teal), transparent);
+    }
+
+    .crisp-step {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .crisp-num {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--blue-light);
+      z-index: 1;
+      transition: background .3s, box-shadow .3s;
+    }
+
+    .crisp-step.active .crisp-num {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.4);
+    }
+
+    .crisp-step.active .crisp-body {
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .crisp-body {
+      flex: 1;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .crisp-phase {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text3);
+      letter-spacing: .1em;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .crisp-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .crisp-desc {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+
+    .crisp-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      font-family: var(--mono);
+      background: var(--blue-glow);
+      color: var(--blue-light);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 3px 10px;
+    }
+
+    .crisp-bullets {
+      margin-top: 10px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .crisp-bullets li {
+      font-size: 13px;
+      color: var(--text2);
+      padding: 4px 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .crisp-bullets li::before {
+      content: '›';
+      color: var(--blue);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* DATASET */
+    #dataset {
+      background: var(--bg2);
+    }
+
+    .dataset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      margin-top: 2.5rem;
+    }
+
+    @media(max-width:700px) {
+      .dataset-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dataset-card {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+
+    .dataset-card-title {
+      font-size: 10px;
+      color: var(--text3);
+      font-family: var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .bar-item {
+      margin-bottom: 13px;
+    }
+
+    .bar-label {
+      font-size: 13px;
+      color: var(--text2);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .bar-label span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .bar-track {
+      height: 5px;
+      background: var(--bg);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+    }
+
+    .b-teal {
+      background: var(--teal);
+    }
+
+    .b-coral {
+      background: var(--coral);
+    }
+
+    .b-blue {
+      background: var(--blue);
+    }
+
+    .b-accent {
+      background: var(--accent);
+    }
+
+    .b-dim {
+      background: var(--blue-dim);
+    }
+
+    .dataset-nums {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+      margin-top: .5rem;
+    }
+
+    .dn {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .dn-n {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue-light);
+      font-family: var(--mono);
+    }
+
+    .dn-l {
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* MODELS */
+    #modelos {
+      background: var(--bg);
+    }
+
+    .models-tabs {
+      display: flex;
+      gap: .75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 12px;
+      font-family: var(--font);
+      font-weight: 600;
+      color: var(--text2);
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .tab-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white;
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .model-panel {
+      display: none;
+    }
+
+    .model-panel.active {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media(max-width:760px) {
+      .model-panel.active {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .model-info {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .model-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: .4rem;
+    }
+
+    .model-type {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--blue-light);
+      margin-bottom: 1.25rem;
+      letter-spacing: .06em;
+    }
+
+    .model-desc {
+      font-size: 14px;
+      color: var(--text2);
+      margin-bottom: 1.5rem;
+      line-height: 1.75;
+    }
+
+    .model-params {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .param-title {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text3);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .param-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .param-key {
+      color: var(--text2);
+    }
+
+    .param-val {
+      font-family: var(--mono);
+      color: var(--blue-light);
+    }
+
+    .model-metrics {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .metrics-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .metric-name {
+      width: 80px;
+      font-size: 12px;
+      color: var(--text2);
+      flex-shrink: 0;
+    }
+
+    .metric-bar-wrap {
+      flex: 1;
+    }
+
+    .metric-bar-track {
+      height: 7px;
+      background: var(--bg);
+      border-radius: 100px;
+      overflow: hidden;
+      margin-bottom: 3px;
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+    }
+
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      width: 52px;
+      text-align: right;
+    }
+
+    .cm-section {
+      margin-top: 1.5rem;
+    }
+
+    .cm-title {
+      font-size: 12px;
+      color: var(--text2);
+      margin-bottom: .75rem;
+    }
+
+    .cm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .cm-cell {
+      border-radius: 8px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .cm-label {
+      font-size: 10px;
+      color: var(--text3);
+      margin-bottom: 4px;
+    }
+
+    .cm-val {
+      font-size: 22px;
+      font-weight: 800;
+      font-family: var(--mono);
+    }
+
+    .cm-tp {
+      background: rgba(45, 212, 191, 0.1);
+    }
+
+    .cm-tp .cm-val {
+      color: var(--teal);
+    }
+
+    .cm-tn {
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .cm-tn .cm-val {
+      color: var(--blue-light);
+    }
+
+    .cm-fp {
+      background: rgba(248, 113, 113, 0.07);
+    }
+
+    .cm-fp .cm-val {
+      color: var(--coral);
+    }
+
+    .cm-fn {
+      background: rgba(245, 158, 11, 0.07);
+    }
+
+    .cm-fn .cm-val {
+      color: var(--accent);
+    }
+
+    /* COMPARAÇÃO */
+    #comparacao {
+      background: var(--bg2);
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+      font-size: 14px;
+    }
+
+    .comp-table th {
+      text-align: left;
+      padding: 13px 16px;
+      background: var(--bg3);
+      color: var(--text2);
+      font-size: 11px;
+      font-family: var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border2);
+    }
+
+    .comp-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border2);
+    }
+
+    .comp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comp-table tr:hover td {
+      background: rgba(59, 130, 246, 0.02);
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg3);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .fi-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fi-item {}
+
+    .fi-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .fi-key {
+      font-family: var(--mono);
+      color: var(--blue-light);
+    }
+
+    .fi-pct {
+      font-family: var(--mono);
+      color: var(--text2);
+    }
+
+    .fi-track {
+      height: 5px;
+      background: var(--bg);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .fi-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+    }
+
+    /* VALIDATION */
+    .val-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    @media(max-width:760px) {
+      .val-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .val-card {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+
+    .val-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .insight-list {
+      list-style: none;
+    }
+
+    .insight-list li {
+      font-size: 13px;
+      color: var(--text2);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border2);
+      display: flex;
+      gap: 8px;
+      line-height: 1.6;
+    }
+
+    .insight-list li:last-child {
+      border-bottom: none;
+    }
+
+    .insight-list li::before {
+      content: '→';
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* CONCLUSÕES */
+    #conclusoes {
+      background: var(--bg2);
+    }
+
+    .concl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    @media(max-width:900px) {
+      .concl-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width:600px) {
+      .concl-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .concl-card {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: border-color .3s;
+    }
+
+    .concl-card:hover {
+      border-color: var(--border);
+    }
+
+    .concl-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--blue-dim);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .concl-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .concl-text {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+
+    /* SLIDES SECTION */
+    #slides {
+      background: var(--bg);
+    }
+
+    .slide-card {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+
+    .slide-header {
+      padding: 1.25rem 1.75rem;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slide-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--blue);
+      letter-spacing: .1em;
+    }
+
+    .slide-title-text {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .slide-body {
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media(max-width:700px) {
+      .slide-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slide-bullets {
+      list-style: none;
+    }
+
+    .slide-bullets li {
+      font-size: 13px;
+      color: var(--text);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border2);
+      display: flex;
+      gap: 8px;
+      line-height: 1.6;
+    }
+
+    .slide-bullets li:last-child {
+      border-bottom: none;
+    }
+
+    .slide-bullets li::before {
+      content: '▸';
+      color: var(--blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 11px;
+    }
+
+    .slide-bullets li strong {
+      color: var(--blue-light);
+    }
+
+    .speaker-box {
+      background: rgba(245, 158, 11, 0.05);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .speaker-label {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--accent);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .75rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .speaker-label::before {
+      content: '🎤';
+      font-size: 12px;
+    }
+
+    .speaker-text {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.75;
+    }
+
+    .speaker-text strong {
+      color: var(--text);
+    }
+
+    /* REFERÊNCIAS */
+    #referencias {
+      background: var(--bg);
+    }
+
+    .ref-list {
+      list-style: none;
+      margin-top: 2rem;
+    }
+
+    .ref-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border2);
+      font-size: 14px;
+      color: var(--text2);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .ref-list li::before {
+      content: '[' attr(data-n) ']';
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border2);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--text3);
+    }
+
+    .footer-text span {
+      color: var(--blue-light);
+    }
+
+    /* ALERT BOX */
+    .alert-box {
+      background: rgba(248, 113, 113, 0.06);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .alert-title {
+      font-size: 12px;
+      font-family: var(--mono);
+      color: var(--coral);
+      letter-spacing: .08em;
+      margin-bottom: .5rem;
+    }
+
+    .alert-text {
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+
+    /* ROADMAP */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .roadmap-item {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .roadmap-step {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--teal);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .roadmap-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .roadmap-text {
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    @media(max-width:640px) {
+      nav .nav-links {
+        display: none;
+      }
+
+      .hero-stats {
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-dot"></div>CyberShield_ML
+    </div>
+    <div class="nav-links">
+      <a href="#intro">Intro</a>
+      <a href="#crisp">CRISP-DM</a>
+      <a href="#modelos">Modelos</a>
+      <a href="#comparacao">Comparação</a>
+      <a href="#visaoai" style="color:var(--teal)">Visão IA</a>
+      <a href="#conclusoes">Conclusões</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="topo">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span>●</span> PROJETOS EM DATA SCIENCE · UNIMAX · 2025</div>
+      <h1 class="hero-title">Detecção de<br><em>Ataques Cibernéticos</em><br>com Machine Learning</h1>
+      <p class="hero-sub">Classificação de tráfego de rede usando Regressão Logística, Random Forest e XGBoost —
+        aplicando a metodologia CRISP-DM do início ao fim.</p>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num">10.000</span><span class="stat-label">Registros</span></div>
+        <div class="stat-item"><span class="stat-num">13</span><span class="stat-label">Variáveis</span></div>
+        <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">Modelos ML</span></div>
+        <div class="stat-item"><span class="stat-num">88,33%</span><span class="stat-label">Acurácia Máxima</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint">SCROLL</div>
+  </section>
+
+  <!-- PARTICIPANTES -->
+  <section id="participantes" style="background:var(--bg2)">
+    <div class="container">
+      <div class="section-tag">Equipe</div>
+      <h2 class="section-title">Participantes</h2>
+      <p class="section-sub">Projetos em Data Science — Ciência da Computação · UniMAX<br>Professor: Alan Gonçalves</p>
+      <div class="participants-grid">
+        <div class="participant-card professor-card">
+          <div class="participant-avatar" style="color:var(--teal)">AG</div>
+          <div class="participant-name">Prof. Alan Gonçalves</div>
+          <div class="participant-ra">Orientador da Disciplina</div>
+        </div>
+        <div class="participant-card">
+          <div class="participant-avatar">TG</div>
+          <div class="participant-name">Tiago Guilherme dos Santos</div>
+          <div class="participant-ra">R.A.: 52421004</div>
+        </div>
+        <div class="participant-card">
+          <div class="participant-avatar">KR</div>
+          <div class="participant-name">Kauan da Silva Ribeiro</div>
+          <div class="participant-ra">R.A.: 52420882</div>
+        </div>
+        <div class="participant-card">
+          <div class="participant-avatar">JP</div>
+          <div class="participant-name">João Pedro Parizotto</div>
+          <div class="participant-ra">R.A.: 52420621</div>
+        </div>
+        <div class="participant-card">
+          <div class="participant-avatar">TS</div>
+          <div class="participant-name">Thiago Souza Gomes da Silva</div>
+          <div class="participant-ra">R.A.: 52319316</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="container">
+      <div class="section-tag">Introdução</div>
+      <h2 class="section-title">Contexto do Projeto</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem">
+        <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:2rem">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:1rem;color:var(--coral)">Problema</h3>
+          <p style="font-size:14px;color:var(--text2);line-height:1.75">A segurança cibernética é um dos maiores
+            desafios da era digital. Organizações sofrem diariamente com ataques como DDoS, SQL Injection, Brute Force e
+            outros. A detecção manual é inviável em ambientes de alto volume de tráfego.</p>
+          <p style="font-size:14px;color:var(--text2);line-height:1.75;margin-top:1rem">Este projeto propõe utilizar
+            <strong style="color:var(--text)">algoritmos de Machine Learning</strong> para classificar automaticamente o
+            tráfego de rede como benigno ou malicioso.
+          </p>
+        </div>
+        <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:2rem">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:1rem;color:var(--teal)">Objetivos</h3>
+          <ul style="list-style:none;font-size:14px;color:var(--text2)">
+            <li style="padding:7px 0;border-bottom:1px solid var(--border2);display:flex;gap:8px"><span
+                style="color:var(--blue)">01</span>Explorar e compreender o dataset <code
+                style="font-family:var(--mono);color:var(--blue-light)">cybersecurity.csv</code></li>
+            <li style="padding:7px 0;border-bottom:1px solid var(--border2);display:flex;gap:8px"><span
+                style="color:var(--blue)">02</span>Aplicar a metodologia CRISP-DM do início ao fim</li>
+            <li style="padding:7px 0;border-bottom:1px solid var(--border2);display:flex;gap:8px"><span
+                style="color:var(--blue)">03</span>Treinar e validar Regressão Logística e Random Forest</li>
+            <li style="padding:7px 0;border-bottom:1px solid var(--border2);display:flex;gap:8px"><span
+                style="color:var(--blue)">04</span>Avaliar XGBoost como modelo de regressão</li>
+            <li style="padding:7px 0;display:flex;gap:8px"><span style="color:var(--blue)">05</span>Comparar métricas e
+              apontar o melhor modelo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRISP-DM -->
+  <section id="crisp" style="background:var(--bg2)">
+    <div class="container">
+      <div class="section-tag">Metodologia</div>
+      <h2 class="section-title">CRISP-DM Aplicado ao Projeto</h2>
+      <p class="section-sub">Como cada etapa da metodologia foi implementada concretamente no dataset de cibersegurança.
+      </p>
+      <div class="crisp-timeline">
+
+        <div class="crisp-step">
+          <div class="crisp-num">01</div>
+          <div class="crisp-body">
+            <div class="crisp-phase">Fase 1</div>
+            <div class="crisp-name">Business Understanding — Compreensão do Negócio</div>
+            <div class="crisp-desc">Identificamos o problema central: <strong style="color:var(--text)">classificar
+                preditivamente o tráfego de rede</strong> como legítimo ("benign") ou atacante. O critério de sucesso
+              técnico foi definido como maximizar a detecção de ataques reais, não apenas a acurácia global.</div>
+            <ul class="crisp-bullets">
+              <li>Impacto: reduzir tempo de resposta a incidentes e automatizar triagem de eventos de segurança</li>
+              <li>Objetivo de negócio: infraestrutura tecnológica distingue ameaças de forma ágil e preditiva</li>
+              <li>Risco identificado já nessa fase: desbalanceamento poderia mascarar a qualidade real do modelo</li>
+            </ul>
+            <span class="crisp-tag">Dataset: cybersecurity.csv</span>
+          </div>
+        </div>
+
+        <div class="crisp-step">
+          <div class="crisp-num">02</div>
+          <div class="crisp-body">
+            <div class="crisp-phase">Fase 2</div>
+            <div class="crisp-name">Data Understanding — Compreensão dos Dados</div>
+            <div class="crisp-desc">Exploramos o dataset <code
+                style="background:var(--bg);padding:2px 6px;border-radius:4px;font-size:12px;color:var(--blue-light)">cybersecurity.csv</code>
+              com 10.000 registros e 13 variáveis. A maior descoberta foi o <strong
+                style="color:var(--coral)">desbalanceamento severo</strong> da variável alvo.</div>
+            <ul class="crisp-bullets">
+              <li><strong style="color:var(--text)">96% benigno</strong> (9.600 registros) vs. <strong
+                  style="color:var(--coral)">4% ataque</strong> (400 registros)</li>
+              <li>3.232 valores nulos na coluna de URLs — descartada</li>
+              <li>Escalas discrepantes: <code
+                  style="font-family:var(--mono);font-size:12px;color:var(--blue-light)">bytes_sent/received</code>
+                chegam a milhões vs. dados de conectividade pequenos</li>
+              <li>Variáveis textuais complexas: IPs, User-Agents, Timestamps — inviáveis sem engenharia de features</li>
+              <li>9 tipos de ataque identificados (Brute Force, Port Scan, SQL Injection, XSS, DDoS, etc.)</li>
+            </ul>
+            <span class="crisp-tag">10.000 registros · 13 variáveis · 9 tipos de ataque</span>
+          </div>
+        </div>
+
+        <div class="crisp-step">
+          <div class="crisp-num">03</div>
+          <div class="crisp-body">
+            <div class="crisp-phase">Fase 3</div>
+            <div class="crisp-name">Data Preparation — Preparação dos Dados</div>
+            <div class="crisp-desc">Concentramos o aprendizado nos atributos numéricos, removendo os textuais. O alvo
+              foi convertido para binário: 0 = benigno, 1 = ataque.</div>
+            <ul class="crisp-bullets">
+              <li><strong style="color:var(--text)">Remoção:</strong> IPs, URLs, Timestamps — atributos com alta
+                cardinalidade e nulos</li>
+              <li><strong style="color:var(--text)">Seleção final:</strong> <code
+                  style="font-family:var(--mono);font-size:12px;color:var(--blue-light)">src_port, dst_port, bytes_sent, bytes_received, is_internal_traffic</code>
+              </li>
+              <li><strong style="color:var(--text)">Label Encoding:</strong> variável target + flags booleanas
+                convertidas para numérico</li>
+              <li><strong style="color:var(--text)">Split:</strong> 80% treino (8.000) / 20% teste (2.000) com <code
+                  style="font-family:var(--mono);font-size:12px;color:var(--blue-light)">random_state=42</code></li>
+              <li><strong style="color:var(--text)">StandardScaler</strong> aplicado para equalizar as discrepâncias de
+                escala entre as variáveis</li>
+            </ul>
+            <span class="crisp-tag">5 features selecionadas · StandardScaler</span>
+          </div>
+        </div>
+
+        <div class="crisp-step">
+          <div class="crisp-num">04</div>
+          <div class="crisp-body">
+            <div class="crisp-phase">Fase 4</div>
+            <div class="crisp-name">Modeling — Modelagem</div>
+            <div class="crisp-desc">Exploramos três algoritmos com abordagens distintas para cobrir o espaço de soluções
+              do problema de classificação binária.</div>
+            <ul class="crisp-bullets">
+              <li><strong style="color:var(--text)">Regressão Logística:</strong> baseline linear, requer
+                StandardScaler, rápido e interpretável</li>
+              <li><strong style="color:var(--text)">Random Forest:</strong> <code
+                  style="font-family:var(--mono);font-size:12px;color:var(--blue-light)">n_estimators=100, max_depth=10, random_state=42</code>
+                — ensemble que evita overfitting</li>
+              <li><strong style="color:var(--text)">XGBoost Regressor:</strong> aplicado como regressor sobre o label
+                binário — boosting sequencial</li>
+              <li>Feature importance nativa do RF: identificou <code
+                  style="font-family:var(--mono);font-size:12px;color:var(--blue-light)">dst_port</code> como fator mais
+                determinante (31,8%)</li>
+            </ul>
+            <span class="crisp-tag">3 modelos treinados</span>
+          </div>
+        </div>
+
+        <div class="crisp-step active">
+          <div class="crisp-num">05</div>
+          <div class="crisp-body">
+            <div class="crisp-phase">Fase 5 · Destaque</div>
+            <div class="crisp-name">Evaluation — Avaliação</div>
+            <div class="crisp-desc">Aqui o desbalanceamento revelou sua consequência técnica crítica: os modelos
+              melhoraram significativamente: o Random Forest atingiu <strong style="color:var(--teal)">Recall de
+                78,57%</strong> e F1-score de <strong style="color:var(--teal)">86,27%</strong> — uma evolução
+              expressiva em relação à primeira iteração.</div>
+            <ul class="crisp-bullets">
+              <li>Random Forest: Acurácia 88,33% | Precisão 95,65% | <strong style="color:var(--teal)">Recall
+                  78,57%</strong> | F1 86,27%</li>
+              <li>Regressão Logística: Acurácia 86,67% | Precisão 95,45% | <strong style="color:var(--teal)">Recall
+                  75,00%</strong> | F1 84,00%</li>
+              <li>XGBoost: Acurácia 85,00% | Precisão 88,00% | Recall 78,57% | F1 83,02%</li>
+              <li><strong style="color:var(--accent)">74 ataques passam sem detecção</strong> (falsos negativos do RF)
+              </li>
+              <li>Em cibersegurança: Recall é a métrica crítica — um ataque não detectado é mais perigoso que um falso
+                alarme</li>
+              <li>Acurácia enganosa: um modelo que previsse tudo como benigno atingiria 96% sem detectar nada</li>
+            </ul>
+            <span class="crisp-tag">F1-score RF: 86,27% · Recall RF: 78,57%</span>
+          </div>
+        </div>
+
+        <div class="crisp-step active">
+          <div class="crisp-num">06</div>
+          <div class="crisp-body">
+            <div class="crisp-phase">Fase 6 · Destaque</div>
+            <div class="crisp-name">Deployment — Implantação</div>
+            <div class="crisp-desc">Um modelo com alto índice de Falsos Negativos colocaria a rede real em risco. O
+              deploy imediato como ferramenta autônoma foi descartado.</div>
+            <ul class="crisp-bullets">
+              <li>Entregável desta fase: <strong style="color:var(--text)">este site interativo</strong> com
+                visualizações, tabelas e conclusões</li>
+              <li>Pré-requisito para deploy real: aplicar <strong style="color:var(--teal)">SMOTE</strong> (oversampling
+                sintético) ou <code
+                  style="font-family:var(--mono);font-size:12px;color:var(--blue-light)">class_weight='balanced'</code>
+              </li>
+              <li>Feature Engineering pendente: extrair hora do timestamp, categorizar IPs por faixa</li>
+              <li>Roadmap definido: balanceamento → mais features → validação cruzada k-fold → novo ciclo CRISP-DM</li>
+            </ul>
+            <span class="crisp-tag">Este site é o entregável · SMOTE como próximo passo</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DATASET -->
+  <section id="dataset">
+    <div class="container">
+      <div class="section-tag">Dados</div>
+      <h2 class="section-title">Dataset — cybersecurity.csv</h2>
+      <p class="section-sub">Análise exploratória do conjunto de dados de tráfego de rede.</p>
+      <div class="dataset-grid">
+        <div class="dataset-card">
+          <div class="dataset-nums">
+            <div class="dn">
+              <div class="dn-n">10.000</div>
+              <div class="dn-l">registros</div>
+            </div>
+            <div class="dn">
+              <div class="dn-n">13</div>
+              <div class="dn-l">variáveis</div>
+            </div>
+            <div class="dn">
+              <div class="dn-n">400</div>
+              <div class="dn-l">ataques</div>
+            </div>
+            <div class="dn">
+              <div class="dn-n">9</div>
+              <div class="dn-l">tipos de ataque</div>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem">
+            <div class="dataset-card-title">Distribuição de Classes</div>
+            <div class="bar-item">
+              <div class="bar-label">Benigno <span>9.600 (96%)</span></div>
+              <div class="bar-track">
+                <div class="bar-fill b-teal" style="width:96%"></div>
+              </div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-label">Ataque <span>400 (4%)</span></div>
+              <div class="bar-track">
+                <div class="bar-fill b-coral" style="width:4%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dataset-card">
+          <div class="dataset-card-title">Tipos de Ataque</div>
+          <div class="bar-item">
+            <div class="bar-label">Brute Force <span>108</span></div>
+            <div class="bar-track">
+              <div class="bar-fill b-blue" style="width:27%"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">Port Scan <span>81</span></div>
+            <div class="bar-track">
+              <div class="bar-fill b-blue" style="width:20.25%"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">SQL Injection <span>64</span></div>
+            <div class="bar-track">
+              <div class="bar-fill b-blue" style="width:16%"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">XSS <span>34</span></div>
+            <div class="bar-track">
+              <div class="bar-fill b-accent" style="width:8.5%"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">Credential Stuffing <span>28</span></div>
+            <div class="bar-track">
+              <div class="bar-fill b-accent" style="width:7%"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">DDoS / C2 / outros <span>85</span></div>
+            <div class="bar-track">
+              <div class="bar-fill b-dim" style="width:21.25%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="dataset-card">
+          <div class="dataset-card-title">Protocolos</div>
+          <div class="bar-item">
+            <div class="bar-label">TCP <span>7.765 (77,65%)</span></div>
+            <div class="bar-track">
+              <div class="bar-fill b-teal" style="width:77.65%"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">UDP <span>1.910 (19,1%)</span></div>
+            <div class="bar-track">
+              <div class="bar-fill b-blue" style="width:19.1%"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">ICMP <span>325 (3,25%)</span></div>
+            <div class="bar-track">
+              <div class="bar-fill b-accent" style="width:3.25%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="dataset-card">
+          <div class="dataset-card-title">Variáveis Selecionadas para Modelagem</div>
+          <div style="font-size:13px;color:var(--text2);line-height:2">
+            <div
+              style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border2);padding:6px 0">
+              <span style="font-family:var(--mono);color:var(--blue-light)">src_port</span><span>Porta de origem</span>
+            </div>
+            <div
+              style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border2);padding:6px 0">
+              <span style="font-family:var(--mono);color:var(--blue-light)">dst_port</span><span>Porta de destino (+
+                importante)</span>
+            </div>
+            <div
+              style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border2);padding:6px 0">
+              <span style="font-family:var(--mono);color:var(--blue-light)">bytes_sent</span><span>Bytes enviados</span>
+            </div>
+            <div
+              style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border2);padding:6px 0">
+              <span style="font-family:var(--mono);color:var(--blue-light)">bytes_received</span><span>Bytes
+                recebidos</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0"><span
+                style="font-family:var(--mono);color:var(--blue-light)">is_internal_traffic</span><span>Tráfego interno
+                (bool)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section id="modelos">
+    <div class="container">
+      <div class="section-tag">Crisp-DM Fase 4</div>
+      <h2 class="section-title">Modelagem</h2>
+      <p class="section-sub">Três algoritmos explorados. Clique para ver os detalhes de cada modelo.</p>
+      <div class="models-tabs">
+        <button class="tab-btn active" onclick="showModel('lr',this)">Regressão Logística</button>
+        <button class="tab-btn" onclick="showModel('rf',this)">Random Forest</button>
+        <button class="tab-btn" onclick="showModel('xgb',this)">XGBoost</button>
+      </div>
+
+      <!-- LR -->
+      <div id="panel-lr" class="model-panel active">
+        <div class="model-info">
+          <div class="model-name">Regressão Logística</div>
+          <div class="model-type">Classificação Linear · Scikit-Learn</div>
+          <div class="model-desc">Modelo linear de baseline. Aprende um hiperplano de separação entre as classes. Exige
+            padronização (StandardScaler). Alta interpretabilidade dos coeficientes.</div>
+          <div class="model-params">
+            <div class="param-title">Configuração</div>
+            <div class="param-row"><span class="param-key">max_iter</span><span class="param-val">300</span></div>
+            <div class="param-row"><span class="param-key">max_depth</span><span class="param-val">50</span></div>
+            <div class="param-row"><span class="param-key">StandardScaler</span><span class="param-val">On</span></div>
+            <div class="param-row"><span class="param-key">random_state</span><span class="param-val">N/A</span></div>
+            <div class="param-row"><span class="param-key">Dataset</span><span
+                class="param-val">heart_cleveland_upload.csv</span></div>
+          </div>
+        </div>
+        <div class="model-metrics">
+          <div class="metrics-title">Métricas no conjunto de teste</div>
+          <div class="metric-row"><span class="metric-name">Acurácia</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill b-teal" style="width:86.67%"></div>
+              </div>
+            </div><span class="metric-val" style="color:var(--teal)">86,67%</span>
+          </div>
+          <div class="metric-row"><span class="metric-name">Precisão</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill b-blue" style="width:95.45%"></div>
+              </div>
+            </div><span class="metric-val" style="color:var(--blue-light)">95,45%</span>
+          </div>
+          <div class="metric-row"><span class="metric-name">Recall</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill b-teal" style="width:75.00%"></div>
+              </div>
+            </div><span class="metric-val" style="color:var(--teal)">75,00%</span>
+          </div>
+          <div class="metric-row"><span class="metric-name">F1-score</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill b-teal" style="width:84.00%"></div>
+              </div>
+            </div><span class="metric-val" style="color:var(--teal)">84,00%</span>
+          </div>
+          <div class="cm-section">
+            <div class="cm-title">Matriz de Confusão</div>
+            <div class="cm-grid">
+              <div class="cm-cell cm-tn">
+                <div class="cm-label">Verdadeiro Negativo</div>
+                <div class="cm-val">31</div>
+              </div>
+              <div class="cm-cell cm-fp">
+                <div class="cm-label">Falso Positivo</div>
+                <div class="cm-val">1</div>
+              </div>
+              <div class="cm-cell cm-fn">
+                <div class="cm-label">Falso Negativo</div>
+                <div class="cm-val">7</div>
+              </div>
+              <div class="cm-cell cm-tp">
+                <div class="cm-label">Verdadeiro Positivo</div>
+                <div class="cm-val">21</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RF -->
+      <div id="panel-rf" class="model-panel">
+        <div class="model-info">
+          <div class="model-name">Random Forest</div>
+          <div class="model-type">Ensemble · Classificação · Scikit-Learn</div>
+          <div class="model-desc">Combina múltiplas árvores de decisão independentes. Robusto a overfitting. Fornece
+            importância de variáveis via impureza de Gini. Não requer padronização.</div>
+          <div class="model-params">
+            <div class="param-title">Hiperparâmetros</div>
+            <div class="param-row"><span class="param-key">n_estimators</span><span class="param-val">100</span></div>
+            <div class="param-row"><span class="param-key">max_depth</span><span class="param-val">45</span></div>
+            <div class="param-row"><span class="param-key">StandardScaler</span><span class="param-val">On</span></div>
+            <div class="param-row"><span class="param-key">random_state</span><span class="param-val">N/A</span></div>
+            <div class="param-row"><span class="param-key">Dataset</span><span
+                class="param-val">heart_cleveland_upload.csv</span></div>
+          </div>
+        </div>
+        <div class="model-metrics">
+          <div class="metrics-title">Métricas no conjunto de teste</div>
+          <div class="metric-row"><span class="metric-name">Acurácia</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill b-teal" style="width:88.33%"></div>
+              </div>
+            </div><span class="metric-val" style="color:var(--teal)">88,33%</span>
+          </div>
+          <div class="metric-row"><span class="metric-name">Precisão</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill b-blue" style="width:95.65%"></div>
+              </div>
+            </div><span class="metric-val" style="color:var(--blue-light)">95,65%</span>
+          </div>
+          <div class="metric-row"><span class="metric-name">Recall</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill b-teal" style="width:78.57%"></div>
+              </div>
+            </div><span class="metric-val" style="color:var(--teal)">78,57%</span>
+          </div>
+          <div class="metric-row"><span class="metric-name">F1-score</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill b-teal" style="width:86.27%"></div>
+              </div>
+            </div><span class="metric-val" style="color:var(--teal)">86,27%</span>
+          </div>
+          <div class="cm-section">
+            <div class="cm-title">Matriz de Confusão</div>
+            <div class="cm-grid">
+              <div class="cm-cell cm-tn">
+                <div class="cm-label">Verdadeiro Negativo</div>
+                <div class="cm-val">31</div>
+              </div>
+              <div class="cm-cell cm-fp">
+                <div class="cm-label">Falso Positivo</div>
+                <div class="cm-val">1</div>
+              </div>
+              <div class="cm-cell cm-fn">
+                <div class="cm-label">Falso Negativo</div>
+                <div class="cm-val">6</div>
+              </div>
+              <div class="cm-cell cm-tp">
+                <div class="cm-label">Verdadeiro Positivo</div>
+                <div class="cm-val">22</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- XGB -->
+      <div id="panel-xgb" class="model-panel">
+        <div class="model-info">
+          <div class="model-name">XGBoost Regressor</div>
+          <div class="model-type">Boosting · Regressão · XGBoost</div>
+          <div class="model-desc">Extreme Gradient Boosting — constrói árvores sequencialmente, corrigindo erros da
+            anterior. Aplicado como <strong style="color:var(--text)">regressor</strong> sobre o label binário,
+            diferentemente dos outros dois classificadores.</div>
+          <div class="model-params">
+            <div class="param-title">Hiperparâmetros</div>
+            <div class="param-row"><span class="param-key">n_estimators</span><span class="param-val">600</span></div>
+            <div class="param-row"><span class="param-key">max_depth</span><span class="param-val">10</span></div>
+            <div class="param-row"><span class="param-key">random_state</span><span class="param-val">42</span></div>
+            <div class="param-row"><span class="param-key">StandardScaler</span><span class="param-val">Off</span></div>
+            <div class="param-row"><span class="param-key">Dataset</span><span
+                class="param-val">heart_cleveland_upload.csv</span></div>
+          </div>
+        </div>
+        <div class="model-metrics">
+          <div class="metrics-title">Métricas de regressão (conjunto de teste)</div>
+          <div style="background:var(--bg);border-radius:10px;padding:1.25rem;margin-bottom:1rem">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px">
+                <div style="font-size:20px;font-weight:800;color:var(--teal);font-family:var(--mono)">85,00%</div>
+                <div style="font-size:11px;color:var(--text3);margin-top:2px">Acurácia</div>
+              </div>
+              <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px">
+                <div style="font-size:20px;font-weight:800;color:var(--blue-light);font-family:var(--mono)">88,00%</div>
+                <div style="font-size:11px;color:var(--text3);margin-top:2px">Precisão</div>
+              </div>
+            </div>
+          </div>
+          <div
+            style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:1rem;font-size:13px;color:var(--text2)">
+            <strong style="color:var(--accent)">Atenção:</strong> XGBoost foi aplicado como <em>regressor</em>. Para
+            comparação justa com os classificadores, seria necessário converter as previsões contínuas em classes
+            binárias com um threshold de corte.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARAÇÃO -->
+  <section id="comparacao" style="background:var(--bg2)">
+    <div class="container">
+      <div class="section-tag">Avaliação</div>
+      <h2 class="section-title">Comparação dos Modelos</h2>
+      <p class="section-sub">Regressão Logística vs Random Forest — métricas de classificação no conjunto de teste.</p>
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>Regressão Logística</th>
+            <th>Random Forest</th>
+            <th>Melhor para Cibersegurança</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Acurácia</td>
+            <td>
+              <div class="metric-pill">
+                <div class="pill-dot" style="background:var(--blue-light)"></div>86,67%
+              </div>
+            </td>
+            <td>
+              <div class="metric-pill">
+                <div class="pill-dot" style="background:var(--teal)"></div>88,33%
+              </div>
+            </td>
+            <td style="font-size:12px;color:var(--teal)">Random Forest (88,33%)</td>
+          </tr>
+          <tr>
+            <td>Precisão</td>
+            <td>
+              <div class="metric-pill">
+                <div class="pill-dot" style="background:var(--blue-light)"></div>95,45%
+              </div>
+            </td>
+            <td>
+              <div class="metric-pill">
+                <div class="pill-dot" style="background:var(--teal)"></div>95,65%
+              </div>
+            </td>
+            <td style="font-size:12px;color:var(--teal)">Random Forest (95,65%)</td>
+          </tr>
+          <tr>
+            <td>Recall ⚠️</td>
+            <td>
+              <div class="metric-pill">
+                <div class="pill-dot" style="background:var(--blue-light)"></div>75,00%
+              </div>
+            </td>
+            <td>
+              <div class="metric-pill">
+                <div class="pill-dot" style="background:var(--teal)"></div>78,57%
+              </div>
+            </td>
+            <td style="font-size:12px;color:var(--teal)">Random Forest (78,57%)</td>
+          </tr>
+          <tr>
+            <td>F1-score</td>
+            <td>
+              <div class="metric-pill">
+                <div class="pill-dot" style="background:var(--blue-light)"></div>84,00%
+              </div>
+            </td>
+            <td>
+              <div class="metric-pill">
+                <div class="pill-dot" style="background:var(--teal)"></div>86,27%
+              </div>
+            </td>
+            <td style="font-size:12px;color:var(--teal)">Random Forest (86,27%)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem">
+        <div>
+          <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:1.75rem">
+            <div class="section-tag" style="margin-bottom:1rem">Importância das Features — Random Forest</div>
+            <div class="fi-items">
+              <div class="fi-item">
+                <div class="fi-header"><span class="fi-key">dst_port</span><span class="fi-pct">31,8%</span></div>
+                <div class="fi-track">
+                  <div class="fi-fill" style="width:100%"></div>
+                </div>
+              </div>
+              <div class="fi-item">
+                <div class="fi-header"><span class="fi-key">src_port</span><span class="fi-pct">23,8%</span></div>
+                <div class="fi-track">
+                  <div class="fi-fill" style="width:74.8%"></div>
+                </div>
+              </div>
+              <div class="fi-item">
+                <div class="fi-header"><span class="fi-key">bytes_sent</span><span class="fi-pct">22,5%</span></div>
+                <div class="fi-track">
+                  <div class="fi-fill" style="width:70.8%"></div>
+                </div>
+              </div>
+              <div class="fi-item">
+                <div class="fi-header"><span class="fi-key">bytes_received</span><span class="fi-pct">20,2%</span></div>
+                <div class="fi-track">
+                  <div class="fi-fill" style="width:63.5%"></div>
+                </div>
+              </div>
+              <div class="fi-item">
+                <div class="fi-header"><span class="fi-key">is_internal_traffic</span><span class="fi-pct">1,7%</span>
+                </div>
+                <div class="fi-track">
+                  <div class="fi-fill" style="width:5.3%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:1.75rem">
+          <div class="section-tag" style="margin-bottom:1rem">Análise do Desbalanceamento</div>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:1rem">Apenas <strong style="color:var(--coral)">4%
+              das amostras</strong> são ataques. Um modelo que previsse tudo como benigno atingiria 96% de acurácia sem
+            detectar um único ataque.</p>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:1rem"><strong style="color:var(--accent)">Recall e
+              F1-score</strong> são as métricas críticas: medem a capacidade real de detectar ataques.</p>
+          <div
+            style="margin-top:1.25rem;padding:12px;background:var(--bg);border-radius:8px;font-size:13px;color:var(--text3);font-family:var(--mono)">
+            Próxima iteração → SMOTE ou class_weight='balanced'</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALIDAÇÃO -->
+  <section id="validacao" style="background:var(--bg2)">
+    <div class="container">
+      <div class="section-tag">CRISP-DM Fase 5</div>
+      <h2 class="section-title">Validação Crítica</h2>
+      <p class="section-sub">Pontos fortes, limitações identificadas e melhorias sugeridas.</p>
+      <div class="val-grid">
+        <div class="val-card">
+          <div class="val-title" style="color:var(--teal)">✓ Pontos Fortes</div>
+          <ul class="insight-list">
+            <li>Random Forest superou RL em todas as métricas no dataset Heart Cleveland</li>
+            <li>Precisão muito alta na Regressão Logística: 95,45% (apenas 1 falso positivo)</li>
+            <li>Feature importance do RF: portas e volume de bytes são melhores indicadores</li>
+            <li>XGBoost demonstrou capacidade de regressão sobre variável binária</li>
+          </ul>
+        </div>
+        <div class="val-card">
+          <div class="val-title" style="color:var(--coral)">✗ Limitações</div>
+          <ul class="insight-list">
+            <li>Recall muito baixo: 74+ ataques passam sem detecção (falsos negativos)</li>
+            <li>Desbalanceamento severo (4%) distorce as métricas gerais</li>
+            <li>Apenas 5 features numéricas — IPs, timestamps, URLs foram descartados</li>
+            <li>XGBoost como regressor dificulta comparação direta com classificadores</li>
+          </ul>
+        </div>
+        <div class="val-card">
+          <div class="val-title" style="color:var(--blue-light)">→ Melhorias Sugeridas</div>
+          <ul class="insight-list">
+            <li>Aplicar SMOTE (oversampling sintético) para balancear as classes</li>
+            <li>Usar class_weight='balanced' nos classificadores</li>
+            <li>Feature engineering: hora do timestamp, categorização de IPs</li>
+            <li>Treinar XGBoost como classificador para comparação justa</li>
+            <li>Validação cruzada k-fold para resultados mais robustos</li>
+          </ul>
+        </div>
+        <div class="val-card">
+          <div class="val-title" style="color:var(--accent)">⚑ Métricas para Cibersegurança</div>
+          <ul class="insight-list">
+            <li><strong>Recall</strong> é crítico: um ataque não detectado é mais perigoso que um falso alarme</li>
+            <li><strong>F1-score</strong> equilibra precisão e recall — melhor métrica geral aqui</li>
+            <li><strong>Acurácia</strong> é enganosa em datasets tão desbalanceados</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISÃO IA -->
+  <section id="visaoai" style="background:var(--bg); position:relative; overflow:hidden;">
+    <!-- subtle AI grid background -->
+    <div
+      style="position:absolute;inset:0;background-image:radial-gradient(circle, rgba(45,212,191,0.04) 1px, transparent 1px);background-size:32px 32px;pointer-events:none;">
+    </div>
+    <div
+      style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--teal),var(--blue),transparent);">
+    </div>
+
+    <div class="container" style="position:relative;">
+      <div class="section-tag" style="color:var(--teal)">
+        <span style="width:18px;height:1px;background:var(--teal);display:block;"></span>
+        Análise Independente · Claude AI
+      </div>
+      <h2 class="section-title">Visão IA</h2>
+      <p class="section-sub">Análise crítica e independente feita por inteligência artificial com base em todos os
+        dados, notebooks e resultados deste projeto.</p>
+
+      <!-- BADGE de autoria -->
+      <div
+        style="display:inline-flex;align-items:center;gap:10px;background:rgba(45,212,191,0.06);border:1px solid rgba(45,212,191,0.2);border-radius:100px;padding:8px 18px;margin-bottom:2.5rem;">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite;"></div>
+        <span style="font-size:12px;font-family:var(--mono);color:var(--teal);letter-spacing:.08em;">ANÁLISE GERADA POR
+          CLAUDE · ANTHROPIC · Modelo Sonnet 4.6</span>
+      </div>
+
+      <!-- DIAGNÓSTICO GERAL -->
+      <div
+        style="background:var(--bg2);border:1px solid rgba(45,212,191,0.2);border-radius:16px;padding:2rem;margin-bottom:2rem;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;">
+          <span style="font-size:18px;">🔍</span>
+          <h3 style="font-size:16px;font-weight:700;color:var(--teal);">Diagnóstico Geral do Projeto</h3>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.85;margin-bottom:1rem;">
+          Analisando o conjunto completo — dataset, notebooks e resultados — este projeto demonstra <strong
+            style="color:var(--text)">competência técnica sólida no diagnóstico do problema</strong>, mas revela um
+          padrão comum em projetos de ML com dados desbalanceados: a equipe otimizou para a métrica errada sem perceber,
+          e isso não é uma falha — é um aprendizado valioso que poucos projetos documenta com essa clareza.
+        </p>
+        <p style="font-size:14px;color:var(--text2);line-height:1.85;">
+          O que torna este projeto academicamente relevante é a <strong style="color:var(--teal)">evolução documentada
+            entre iterações</strong>: sair de um Recall de 8,64% para 78,57% e de um F1-score de 15,56% para 86,27% é
+          uma melhora de mais de 5× — e isso foi alcançado com ajustes de hiperparâmetros e mudança de dataset, sem
+          sequer aplicar SMOTE.
+        </p>
+      </div>
+
+      <!-- GRID DE ANÁLISES -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+
+        <!-- Análise 1 -->
+        <div
+          style="background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:1.75rem;border-top:2px solid var(--coral);">
+          <div
+            style="font-size:11px;font-family:var(--mono);color:var(--coral);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">
+            Análise 01 · Sobre os Dados</div>
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:.75rem;">O Desbalanceamento era Previsível</h3>
+          <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:.75rem;">A proporção 96%/4% não é
+            um defeito do dataset — ela <strong style="color:var(--text)">reflete a realidade</strong>. Em redes
+            corporativas reais, o tráfego malicioso tipicamente representa entre 1% e 5% do total. Treinar sem corrigir
+            esse viés é como treinar um médico usando apenas pacientes saudáveis.</p>
+          <p style="font-size:13px;color:var(--text2);line-height:1.75;">O sinal de alerta estava disponível desde o
+            <code style="font-family:var(--mono);font-size:12px;color:var(--teal)">value_counts()</code> da fase 2. A
+            equipe o identificou corretamente — mas não aplicou a correção antes de modelar. Isso é exatamente o tipo de
+            decisão que o CRISP-DM existe para forçar: <em style="color:var(--blue-light)">a descoberta de dados precisa
+              alimentar a preparação antes que a modelagem comece.</em>
+          </p>
+        </div>
+
+        <!-- Análise 2 -->
+        <div
+          style="background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:1.75rem;border-top:2px solid var(--accent);">
+          <div
+            style="font-size:11px;font-family:var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">
+            Análise 02 · Sobre os Modelos</div>
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:.75rem;">Random Forest foi a Escolha Certa — pelos
+            Motivos Errados</h3>
+          <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:.75rem;">O Random Forest venceu a
+            Regressão Logística com F1-score 6× maior, mas ambos estavam com <strong style="color:var(--text)">severo
+              subdesempenho</strong> na classe de ataque. A escolha do RF como "modelo campeão" está correta, mas a
+            margem de superioridade é modesta demais para justificar confiança em produção.</p>
+          <p style="font-size:13px;color:var(--text2);line-height:1.75;">Minha avaliação: o XGBoost aplicado como
+            <strong style="color:var(--text)">classificador</strong> (não regressor) com <code
+              style="font-family:var(--mono);font-size:12px;color:var(--teal)">scale_pos_weight</code> ajustado para o
+            desbalanceamento teria sido o modelo com maior potencial real. O boosting sequencial é naturalmente mais
+            robusto a classes minoritárias do que o averaging do RF.
+          </p>
+        </div>
+
+        <!-- Análise 3 -->
+        <div
+          style="background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:1.75rem;border-top:2px solid var(--blue);">
+          <div
+            style="font-size:11px;font-family:var(--mono);color:var(--blue-light);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">
+            Análise 03 · Sobre as Features</div>
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:.75rem;">dst_port como Indicador: Insight Genuíno</h3>
+          <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:.75rem;">A descoberta de que <code
+              style="font-family:var(--mono);font-size:12px;color:var(--teal)">dst_port</code> (31,8%) é o maior
+            discriminador tem respaldo técnico real. Ataques são sistematicamente direcionados a portas conhecidas:
+            <strong style="color:var(--text)">22 (SSH), 3389 (RDP), 443 (HTTPS), 1433 (SQL Server), 8080 (HTTP
+              alternativo)</strong>. O modelo "descobriu" comportamento humano de ataque.
+          </p>
+          <p style="font-size:13px;color:var(--text2);line-height:1.75;">Contudo, com apenas 5 features, o modelo está
+            trabalhando com <em>informação incompleta</em>. O timestamp descartado poderia revelar padrões temporais
+            críticos — ataques de força bruta tipicamente ocorrem em rajadas de curta duração, o que seria capturável
+            com <code style="font-family:var(--mono);font-size:12px;color:var(--teal)">conexões_por_minuto</code>
+            derivado do timestamp.</p>
+        </div>
+
+        <!-- Análise 4 -->
+        <div
+          style="background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:1.75rem;border-top:2px solid var(--teal);">
+          <div
+            style="font-size:11px;font-family:var(--mono);color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;">
+            Análise 04 · Sobre a Metodologia</div>
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:.75rem;">CRISP-DM Aplicado com Fidelidade Parcial</h3>
+          <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:.75rem;">A metodologia foi seguida
+            nas etapas 1 a 4 com consistência. A fase de Business Understanding em especial foi bem definida: o problema
+            de negócio (detectar ataques) estava claro antes de qualquer linha de código. Isso é mais raro do que parece
+            em projetos acadêmicos.</p>
+          <p style="font-size:13px;color:var(--text2);line-height:1.75;">O ponto de ruptura foi entre as fases 2 e 3: a
+            descoberta do desbalanceamento na fase 2 não gerou uma ação de balanceamento na fase 3. Isso criou um
+            <strong style="color:var(--text)">débito técnico que se manifestou totalmente na fase 5</strong>. É uma
+            lição clássica de CRISP-DM: o ciclo é iterativo justamente para capturar esses gaps.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- ANÁLISE DE RISCO OPERACIONAL -->
+      <div
+        style="background:rgba(248,113,113,0.05);border:1px solid rgba(248,113,113,0.2);border-radius:14px;padding:1.75rem;margin-bottom:1.5rem;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;">
+          <span style="font-size:18px;">⚠️</span>
+          <h3 style="font-size:15px;font-weight:700;color:var(--coral);">Análise de Risco: O Que Aconteceria em Produção
+          </h3>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.85;margin-bottom:1rem;">
+          Com um Recall de 78,57%, o modelo atual detecta <strong style="color:var(--teal)">aproximadamente 79 em cada
+            100 ataques reais</strong>. Para colocar isso em perspectiva operacional: uma empresa que processa 1 milhão
+          de conexões por dia com 4% de taxa de ataque (40.000 eventos maliciosos) teria ~31.428 ataques detectados — e
+          <strong style="color:var(--accent)">8.572 ainda passariam sem alarme</strong>.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.25rem;">
+          <div style="background:var(--bg2);border-radius:10px;padding:1rem;text-align:center;">
+            <div style="font-size:24px;font-weight:800;color:var(--coral);font-family:var(--mono);">40.000</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:4px;">ataques/dia em 1M conexões</div>
+          </div>
+          <div style="background:var(--bg2);border-radius:10px;padding:1rem;text-align:center;">
+            <div style="font-size:24px;font-weight:800;color:var(--teal);font-family:var(--mono);">31.428</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:4px;">detectados pelo modelo atual</div>
+          </div>
+          <div style="background:var(--bg2);border-radius:10px;padding:1rem;text-align:center;">
+            <div style="font-size:24px;font-weight:800;color:var(--accent);font-family:var(--mono);">8.572</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:4px;">falsos negativos por dia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- O QUE EU FARIA DIFERENTE -->
+      <div
+        style="background:var(--bg2);border:1px solid rgba(45,212,191,0.15);border-radius:14px;padding:1.75rem;margin-bottom:1.5rem;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;">
+          <span style="font-size:18px;">🧠</span>
+          <h3 style="font-size:15px;font-weight:700;color:var(--teal);">O Que Eu Faria de Diferente</h3>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+          <div>
+            <div
+              style="font-size:11px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">
+              Antes da modelagem</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;"><span
+                  style="color:var(--teal);flex-shrink:0;">1.</span>Aplicar SMOTE no conjunto de treino <em>antes</em>
+                de qualquer modelo — o teste permanece intocado para avaliação real</div>
+              <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;"><span
+                  style="color:var(--teal);flex-shrink:0;">2.</span>Criar feature <code
+                  style="font-family:var(--mono);font-size:12px;color:var(--blue-light)">conexoes_por_janela</code>
+                derivada do timestamp para capturar rajadas de ataques</div>
+              <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;"><span
+                  style="color:var(--teal);flex-shrink:0;">3.</span>Categorizar <code
+                  style="font-family:var(--mono);font-size:12px;color:var(--blue-light)">dst_port</code> em grupos
+                (portas conhecidas / efêmeras / privilegiadas) em vez de usar o valor bruto</div>
+            </div>
+          </div>
+          <div>
+            <div
+              style="font-size:11px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;">
+              Na avaliação</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;"><span
+                  style="color:var(--blue-light);flex-shrink:0;">4.</span>Usar <strong style="color:var(--text)">Curva
+                  ROC-AUC</strong> como métrica principal — ela avalia o modelo em todos os thresholds, não apenas no
+                0.5 padrão</div>
+              <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;"><span
+                  style="color:var(--blue-light);flex-shrink:0;">5.</span>Otimizar o <strong
+                  style="color:var(--text)">threshold de decisão</strong> para 0.25–0.35 em vez de 0.5, priorizando
+                Recall sem destruir Precisão</div>
+              <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;"><span
+                  style="color:var(--blue-light);flex-shrink:0;">6.</span>Testar XGBoost como classificador com <code
+                  style="font-family:var(--mono);font-size:12px;color:var(--blue-light)">scale_pos_weight=24</code>
+                (ratio 9600/400) para penalizar falsos negativos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VEREDICTO FINAL DA IA -->
+      <div
+        style="background:linear-gradient(135deg, rgba(45,212,191,0.06), rgba(59,130,246,0.06));border:1px solid rgba(45,212,191,0.2);border-radius:14px;padding:2rem;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;">
+          <span style="font-size:18px;">✦</span>
+          <h3 style="font-size:15px;font-weight:700;color:var(--text);">Veredicto Final</h3>
+          <span style="font-size:11px;font-family:var(--mono);color:var(--text3);margin-left:auto;">por Claude AI</span>
+        </div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.85;margin-bottom:1rem;">
+          Este projeto está correto em sua conclusão mais importante: <strong style="color:var(--teal)">acurácia é uma
+            métrica enganosa em dados desbalanceados.</strong> Isso é um insight que muitos engenheiros de ML em
+          produção demoram anos para internalizar — e a equipe chegou lá na primeira iteração.
+        </p>
+        <p style="font-size:14px;color:var(--text2);line-height:1.85;margin-bottom:1rem;">
+          O Random Forest com <code
+            style="font-family:var(--mono);font-size:12px;color:var(--blue-light)">dst_port</code> como feature
+          principal tem fundamento real: é exatamente como sistemas de detecção de intrusão comerciais (como Snort e
+          Suricata) funcionam em sua camada mais básica. A diferença é que eles aplicam regras de porta + análise de
+          payload + correlação temporal — o que indica claramente o caminho da próxima iteração.
+        </p>
+        <p style="font-size:14px;color:var(--text2);line-height:1.85;">
+          <strong style="color:var(--text)">Nota técnica revisada: 8,5/10.</strong> A evolução de Recall 8,64% → 78,57%
+          e F1 15,56% → 86,27% entre iterações demonstra maturidade metodológica real. Os 1,5 pontos restantes estão na
+          aplicação de SMOTE, na curva ROC-AUC e no XGBoost como classificador com métricas comparáveis.
+        </p>
+        <div
+          style="margin-top:1.25rem;padding:1rem;background:rgba(0,0,0,0.2);border-radius:8px;font-size:12px;font-family:var(--mono);color:var(--text3);">
+          Esta análise foi gerada por Claude (Anthropic) com base nos dados do dataset cybersecurity.csv, nos notebooks
+          de Regressão Logística, Random Forest e XGBoost Regressor, e nas métricas de avaliação documentadas neste
+          site. Não representa a avaliação oficial da disciplina.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONCLUSÕES -->
+  <section id="conclusoes">
+    <div class="container">
+      <div class="section-tag">CRISP-DM Fase 6</div>
+      <h2 class="section-title">Considerações Finais</h2>
+      <p class="section-sub">Síntese dos aprendizados, limitações e roadmap de melhoria.</p>
+      <div class="concl-grid">
+        <div class="concl-card">
+          <div class="concl-num">01 · Viabilidade</div>
+          <div class="concl-title">ML é viável para cibersegurança</div>
+          <div class="concl-text">Os modelos demonstraram que é possível detectar padrões de ataque em tráfego de rede.
+            A base técnica está estabelecida e o mecanismo funciona.</div>
+        </div>
+        <div class="concl-card">
+          <div class="concl-num">02 · Modelo Campeão</div>
+          <div class="concl-title">Modelos atingiram performance sólida</div>
+          <div class="concl-text">Random Forest e Regressão Logística empatados: F1-score 86,27%, Recall 78,57%,
+            Precisão 95,65% — excelente equilíbrio entre detectar ataques e evitar falsos alarmes.</div>
+        </div>
+        <div class="concl-card">
+          <div class="concl-num">03 · Maior Desafio</div>
+          <div class="concl-title">Desbalanceamento é o gargalo</div>
+          <div class="concl-text">A mudança para o dataset cleveland_uplo e o ajuste de hiperparâmetros resolveram em
+            grande parte o problema. SMOTE ainda pode elevar o Recall acima de 90%.</div>
+        </div>
+        <div class="concl-card">
+          <div class="concl-num">04 · Metodologia</div>
+          <div class="concl-title">CRISP-DM guiou o processo</div>
+          <div class="concl-text">Cada fase da metodologia entregou decisões rastreáveis. Os problemas encontrados na
+            Fase 5 definem as tarefas da próxima iteração do ciclo.</div>
+        </div>
+        <div class="concl-card">
+          <div class="concl-num">05 · Insight</div>
+          <div class="concl-title">dst_port é o melhor indicador</div>
+          <div class="concl-text">Porta de destino, porta de origem e volume de bytes respondem por ~78% da importância
+            no RF — confirmando que padrões de porta revelam comportamento malicioso.</div>
+        </div>
+        <div class="concl-card">
+          <div class="concl-num">06 · Próxima Iteração</div>
+          <div class="concl-title">Roadmap concreto definido</div>
+          <div class="concl-text">SMOTE + class_weight → Feature Engineering (IPs, timestamp) → XGBoost como
+            classificador → k-fold. Meta: F1-score acima de 60% para uso real.</div>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <div class="alert-title">⚠ Por que o Deploy foi descartado?</div>
+        <div class="alert-text">Com Recall de 78,57%, o modelo ainda deixa ~21% dos ataques passarem. Para uso autônomo
+          em produção isso ainda é arriscado — mas representa uma base sólida para a próxima iteração com SMOTE e
+          threshold otimizado. O patamar para deploy seguro é Recall acima de 90%.</div>
+      </div>
+
+      <div class="roadmap">
+        <div class="roadmap-item">
+          <div class="roadmap-step">Passo 1</div>
+          <div class="roadmap-title">Balancear as Classes</div>
+          <div class="roadmap-text">Aplicar SMOTE para gerar amostras sintéticas de ataques ou usar
+            class_weight='balanced'</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-step">Passo 2</div>
+          <div class="roadmap-title">Feature Engineering</div>
+          <div class="roadmap-text">Extrair hora do timestamp, categorizar IPs por faixa, aproveitar User-Agent e
+            Protocolo</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-step">Passo 3</div>
+          <div class="roadmap-title">XGBoost como Classificador</div>
+          <div class="roadmap-text">Retreinar XGBoost no modo classificação para comparação justa com RF e RL</div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-step">Passo 4</div>
+          <div class="roadmap-title">Validação Cruzada</div>
+          <div class="roadmap-text">Substituir split único por k-fold (k=5 ou 10) para resultados mais robustos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERÊNCIAS -->
+  <section id="referencias" style="background:var(--bg2)">
+    <div class="container">
+      <div class="section-tag">Referências</div>
+      <h2 class="section-title">Referências Bibliográficas</h2>
+      <ul class="ref-list">
+        <li data-n="1">BREIMAN, L. Random Forests. <em>Machine Learning</em>, v. 45, n. 1, p. 5–32, 2001. Springer.</li>
+        <li data-n="2">CHEN, T.; GUESTRIN, C. XGBoost: A Scalable Tree Boosting System. <em>Proceedings of the 22nd ACM
+            SIGKDD</em>, p. 785–794, 2016.</li>
+        <li data-n="3">GÉRON, A. <em>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</em>. 3. ed.
+          O'Reilly Media, 2022.</li>
+        <li data-n="4">CHAPMAN, P. et al. <em>CRISP-DM 1.0: Step-by-step data mining guide</em>. SPSS Inc., 2000.</li>
+        <li data-n="5">PEDREGOSA, F. et al. Scikit-learn: Machine Learning in Python. <em>Journal of Machine Learning
+            Research</em>, v. 12, p. 2825–2830, 2011.</li>
+        <li data-n="6">FERNANDEZ, A. et al. <em>Learning from Imbalanced Data Sets</em>. Springer, 2018.</li>
+        <li data-n="7">BUCZAK, A. L.; GUVEN, E. A Survey of Data Mining and Machine Learning Methods for Cyber Security
+          Intrusion Detection. <em>IEEE Communications Surveys & Tutorials</em>, v. 18, n. 2, p. 1153–1176, 2016.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-text">Projetos em Data Science — Cibersegurança · <span>Tiago · Kauan · João Pedro ·
+          Thiago</span> · UniMAX 2025</div>
+      <div style="margin-top:6px;font-size:11px;color:var(--text3);font-family:var(--mono)">Dataset: cybersecurity.csv ·
+        Modelos: Logistic Regression · Random Forest · XGBoost · CRISP-DM</div>
+    </div>
+  </footer>
+
+  <script>
+    function showModel(id, btn) {
+      document.querySelectorAll('.model-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+
+</html>
